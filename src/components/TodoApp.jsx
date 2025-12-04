@@ -22,7 +22,7 @@ export const TodoApp = () => {
         if (todo.id === id) {
           const updateTodo = { ...todo, completed: !todo.completed };
           if (updateTodo) {
-            toast.success("Felicidades terminas una terea");
+            toast.success("Felicidades terminaste una terea");
           }
           return updateTodo;
         }
@@ -31,7 +31,7 @@ export const TodoApp = () => {
     );
   };
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen  max-w-2xs sm:max-w-lg mx-auto ">
       <div className="p-4">
         <h1 className="text-3xl">Todo App</h1>
       </div>

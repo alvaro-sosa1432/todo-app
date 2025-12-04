@@ -6,7 +6,7 @@ function App() {
     <main className="bg-zinc-900 h-screen text-white">
       <div>
         <Toaster
-          position="top-left"
+          position="bottom-left"
           toastOptions={{
             duration: 3000,
             style: {

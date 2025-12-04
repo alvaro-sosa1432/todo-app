@@ -4,7 +4,7 @@ import { NotTodo } from "./NotTodo";
 export const TodoList = ({ todos, toggleTodo }) => {
   return (
     <section className="flex justify-center">
-      <div className="border-slate-500 border w-[300px] h-auto p-4 rounded-lg">
+      <div className="border-slate-500 border w-full h-auto p-4 rounded-lg">
         {todos.length === 0 ? (
           <NotTodo />
         ) : (
