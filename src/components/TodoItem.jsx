@@ -1,5 +1,6 @@
 import { Icon } from "@iconify/react";
 import toast from "react-hot-toast";
+import { ButtonComponent } from "./ButtonComponent";
 
 export const TodoItem = ({ todo, toggleTodo, deleteTodo }) => {
   const handleToggle = () => {
@@ -13,7 +14,6 @@ export const TodoItem = ({ todo, toggleTodo, deleteTodo }) => {
         });
       } else {
         toast("Asegurese de Terminar la tarea", {
-          icon: "🔄",
           duration: 1000,
         });
       }
@@ -46,24 +46,17 @@ export const TodoItem = ({ todo, toggleTodo, deleteTodo }) => {
           />
         )}
       </h2>
-      <button onClick={() => handleToggle()}>
-        {
-          <Icon
-            className="cursor-pointer bg-white p-2 my-1 text-zinc-900 rounded-lg "
-            icon="ep:finished"
-            width="40"
-            height="40"
-          />
-        }
-      </button>
-      <button onClick={() => handleDelete()}>
-        <Icon
-          className="cursor-pointer bg-white p-2 my-1 text-zinc-900 rounded-lg "
-          icon="iconamoon:trash-fill"
-          width="40"
-          height="40"
-        />
-      </button>
+      <ButtonComponent
+        handleEvent={handleToggle}
+        iconType={"ep:finished"}
+        todos={todo}
+      />
+
+      <ButtonComponent
+        handleEvent={handleDelete}
+        iconType={"iconamoon:trash-fill"}
+        todos={todo}
+      />
     </div>
   );
 };

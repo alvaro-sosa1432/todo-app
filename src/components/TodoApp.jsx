@@ -2,6 +2,7 @@ import { useState } from "react";
 import { TodoForm } from "./TodoForm";
 import { TodoList } from "./TodoList";
 import toast from "react-hot-toast";
+import { TodoRealized } from "./TodosRealized";
 
 export const TodoApp = () => {
   const [todos, setTodos] = useState([]);
@@ -35,6 +36,7 @@ export const TodoApp = () => {
       </div>
       <TodoForm addTodo={addTodo} />
       <TodoList todos={todos} toggleTodo={toggleTodo} deleteTodo={deleteTodo} />
+      <TodoRealized todos={todos} />
     </div>
   );
 };
