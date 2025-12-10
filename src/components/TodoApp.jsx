@@ -18,25 +18,23 @@ export const TodoApp = () => {
 
   const toggleTodo = (id) => {
     setTodos(
-      todos.map((todo) => {
-        if (todo.id === id) {
-          const updateTodo = { ...todo, completed: !todo.completed };
-          if (updateTodo) {
-            toast.success("Felicidades terminaste una terea");
-          }
-          return updateTodo;
-        }
-        return todo;
-      })
+      todos.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
     );
   };
+
+  const deleteTodo = (id) => {
+    setTodos(todos.filter((todo) => todo.id !== id));
+  };
+
   return (
     <div className="min-h-screen  max-w-2xs sm:max-w-lg mx-auto ">
-      <div className="p-4">
+      <div className="py-4 text-center">
         <h1 className="text-3xl">Todo App</h1>
       </div>
       <TodoForm addTodo={addTodo} />
-      <TodoList todos={todos} toggleTodo={toggleTodo} />
+      <TodoList todos={todos} toggleTodo={toggleTodo} deleteTodo={deleteTodo} />
     </div>
   );
 };

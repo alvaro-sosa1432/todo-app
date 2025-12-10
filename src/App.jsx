@@ -3,25 +3,25 @@ import { TodoApp } from "./components/TodoApp";
 
 function App() {
   return (
-    <main className="bg-zinc-900 h-screen text-white">
+    <main className="bg-zinc-900 min-h-screen text-white">
       <div>
         <Toaster
           position="bottom-left"
           toastOptions={{
-            duration: 3000,
+            duration: 1000,
             style: {
               background: "#fff",
               color: "#000",
             },
             success: {
-              duration: 4000,
+              duration: 1000,
               iconTheme: {
                 primary: "#10b981",
                 secondary: "#fff",
               },
             },
             error: {
-              duration: 4000,
+              duration: 1000,
             },
           }}
         />
